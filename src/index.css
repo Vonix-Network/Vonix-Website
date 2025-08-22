@@ -1,0 +1,183 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  /* App base background (used for html/body to prevent white flashes on mobile) */
+  --app-bg: #0a0f14;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Scrollbar theme */
+  --scroll-thumb: rgba(215, 182, 108, 0.6);
+  --scroll-track: rgba(215, 182, 108, 0.12);
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+/* Ensure the background is applied to both html and body to avoid white flashes on mobile while scrolling */
+html { background-color: var(--app-bg); min-height: 100%; }
+body {
+  margin: 0;
+  min-width: 320px;
+  /* Use dynamic viewport units to keep background covering when browser UI collapses (iOS/Android) */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--app-bg);
+}
+
+/* Global scrollbar (Chromium/WebKit) */
+html::-webkit-scrollbar { width: 12px; height: 12px; }
+html::-webkit-scrollbar-track { background: var(--scroll-track); }
+html::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--scroll-thumb), rgba(215,182,108,0.48)); border-radius: 10px; border: 2px solid rgba(10,15,20,0.9); }
+html::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(215,182,108,0.8), rgba(215,182,108,0.6)); }
+
+/* Global scrollbar (Firefox) */
+html { scrollbar-color: var(--scroll-thumb) var(--scroll-track); scrollbar-width: auto; }
+
+main {
+  /* Keep content tall while remaining safe on mobile */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  color: rgba(230, 247, 255, 0.92);
+  padding: 0 20px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header layout */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(10,15,20,0.96), rgba(10,15,20,0.85));
+  border-bottom: 1px solid rgba(215, 182, 108, 0.12);
+  backdrop-filter: blur(6px);
+}
+.site-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* perfectly center nav */
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.site-nav {
+  display: flex;
+  justify-content: center;
+  justify-self: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(215, 182, 108, 0.35);
+  color: #f5f0e6;
+  background: linear-gradient(180deg, rgba(215, 182, 108, 0.08), rgba(215, 182, 108, 0.05));
+  text-decoration: none;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 100ms ease;
+}
+.nav-btn:hover {
+  background: rgba(215, 182, 108, 0.14);
+  border-color: rgba(215, 182, 108, 0.65);
+}
+.nav-btn:active {
+  transform: translateY(1px);
+}
+.nav-btn.active {
+  background: rgba(215, 182, 108, 0.18);
+  border-color: rgba(215, 182, 108, 0.8);
+}
+.nav-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(215, 182, 108, 0.3);
+}
+.brand { justify-self: start; }
+.right-spacer { height: 1px; }
+.hamburger { display:none; background: transparent; border:1px solid rgba(215,182,108,0.35); padding:8px 10px; border-radius:10px; color:#f5f0e6; }
+.hamburger:hover { background: rgba(215,182,108,0.10); }
+.mobile-nav { display:none; }
+
+/* Smaller logo for nav */
+.vnx-title.nav .vnx-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 980px) {
+  .site-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; }
+  .right-spacer { display: none; }
+  main { padding: 0 12px 40px; }
+  /* Hide desktop nav; show hamburger */
+  .site-header .site-nav { display: none !important; }
+  .hamburger { display:inline-flex; align-items:center; justify-content:center; }
+  .auth-area { display: none !important; }
+  /* Mobile dropdown panel */
+  .mobile-nav { display:flex; flex-direction:column; gap:8px; padding:10px 12px 14px; border-top:1px solid rgba(215,182,108,0.18); background: rgba(10,15,20,0.9); }
+  .mobile-nav .nav-item { display:block; width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid rgba(215,182,108,0.35); border-radius:10px; text-decoration:none; color:#f5f0e6; background: linear-gradient(180deg, rgba(215,182,108,0.08), rgba(215,182,108,0.05)); font-weight:650; }
+  .mobile-nav .nav-item.active { background: rgba(215,182,108,0.18); border-color: rgba(215,182,108,0.8); }
+  .mobile-nav .btn-ghost { background: transparent; }
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+  /* Keep app background consistent; do not override to white to avoid white page on mobile */
+  /* background-color intentionally not overridden */
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}

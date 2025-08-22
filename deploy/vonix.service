@@ -1,0 +1,19 @@
+# /etc/systemd/system/vonix.service
+[Unit]
+Description=Vonix Node API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/vonix
+Environment=NODE_ENV=production
+Environment=PORT=5175
+# Optional: JWT secret for auth
+# Environment=JWT_SECRET=change_me
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

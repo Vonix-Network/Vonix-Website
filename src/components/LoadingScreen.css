@@ -1,0 +1,147 @@
+/* Constellations & Egyptian Hieroglyphs loading screen */
+:root {
+  --accent: #d7b66c; /* gold */
+  --accent-dim: rgba(215, 182, 108, 0.28);
+  --accent-strong: rgba(215, 182, 108, 0.95);
+  --bg: #070a0f;
+  --fg: #f5f0e6; /* parchment */
+}
+
+.animus-loader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(1000px 500px at 60% -10%, rgba(245, 240, 230, 0.04), transparent),
+              radial-gradient(900px 600px at -10% 110%, rgba(215, 182, 108, 0.05), transparent),
+              var(--bg);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 9999;
+  transition: opacity 600ms ease, visibility 600ms ease;
+  perspective: 800px;
+}
+
+.animus-loader.fade-out { opacity: 0; visibility: hidden; }
+
+.vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+/* Nebula background */
+.nebula {
+  position: absolute;
+  inset: -20% -20%;
+  background:
+    radial-gradient(600px 300px at 20% 30%, rgba(60, 84, 122, 0.35), transparent 60%),
+    radial-gradient(800px 400px at 80% 60%, rgba(115, 96, 67, 0.25), transparent 60%),
+    radial-gradient(700px 350px at 60% 80%, rgba(215, 182, 108, 0.2), transparent 60%);
+  filter: blur(30px) saturate(115%);
+  animation: nebula-drift 40s ease-in-out infinite;
+}
+@keyframes nebula-drift { 0%,100% { transform: translate(0,0) scale(1.02); } 50% { transform: translate(-3%, 2%) scale(1.06); } }
+
+/* Starfield */
+.starfield { position: absolute; inset: 0; pointer-events: none; }
+.starfield .star {
+  position: absolute;
+  width: var(--sz);
+  height: var(--sz);
+  background: radial-gradient(circle, #fff 0 40%, rgba(255,255,255,0) 60%);
+  border-radius: 50%;
+  opacity: var(--op);
+  animation: star-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+@keyframes star-twinkle { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+/* Constellations */
+.constellations { position: absolute; inset: 0; pointer-events: none; }
+.constellations line {
+  stroke: var(--accent-dim);
+  stroke-width: 0.15;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(215, 182, 108, 0.35));
+}
+.constellations circle { fill: var(--fg); opacity: 0.7; }
+
+/* Shooting stars */
+.shooting-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.shooting-stars span {
+  position: absolute;
+  width: 160px; height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.9));
+  transform: rotate(-20deg);
+  animation: shoot var(--d) linear var(--delay) infinite;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+}
+@keyframes shoot { from { transform: translateX(-120%) rotate(-20deg); } to { transform: translateX(220%) rotate(-20deg); } }
+
+/* Hieroglyph ring */
+.glyph-ring {
+  position: absolute;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  top: calc(50% - 210px); left: calc(50% - 210px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(215, 182, 108, 0.3));
+  animation: ring-slow 22s linear infinite;
+}
+.glyph-ring span {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: rotate(var(--angle)) translate(180px) rotate(calc(var(--angle) * -1));
+  transform-origin: center;
+  color: var(--accent);
+  font-size: 18px;
+  text-shadow: 0 0 6px rgba(215, 182, 108, 0.45);
+  opacity: 0.85;
+}
+@keyframes ring-slow { to { transform: rotate(360deg); } }
+
+/* Copy */
+.copy { position: absolute; bottom: 14vh; text-align: center; letter-spacing: 0.08em; }
+.title { font-size: 1.4rem; text-transform: uppercase; color: var(--fg); position: relative; text-shadow: 0 0 10px rgba(215, 182, 108, 0.35); }
+.title::before, .title::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+.title::before { left: 1px; text-shadow: -1px 0 var(--accent-strong); clip-path: polygon(0 2%, 100% 2%, 100% 22%, 0 22%); animation: glitchTop 2.4s infinite linear alternate-reverse; opacity: 0.35; }
+.title::after { left: -1px; text-shadow: 1px 0 var(--accent-strong); clip-path: polygon(0 72%, 100% 72%, 100% 92%, 0 92%); animation: glitchBottom 2.2s infinite linear alternate-reverse; opacity: 0.35; }
+@keyframes glitchTop { 0% { transform: translate(0, 0); } 20% { transform: translate(-1px, -0.5px); } 40% { transform: translate(1px, 0.5px); } 60% { transform: translate(-0.5px, -1px); } 80% { transform: translate(0.5px, 1px); } 100% { transform: translate(0, 0); } }
+@keyframes glitchBottom { 0% { transform: translate(0, 0); } 20% { transform: translate(1px, 0.5px); } 40% { transform: translate(-1px, -0.5px); } 60% { transform: translate(0.5px, 1px); } 80% { transform: translate(-0.5px, -1px); } 100% { transform: translate(0, 0); } }
+
+.subtitle { margin-top: 6px; font-size: 0.9rem; color: rgba(245, 240, 230, 0.75); }
+.progress { margin-top: 16px; }
+.bar { width: 260px; height: 3px; background: rgba(215, 182, 108, 0.18); overflow: hidden; position: relative; }
+.bar span { position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: sweep 1.4s ease-in-out infinite; }
+@keyframes sweep { 0% { left: -40%; } 50% { left: 60%; } 100% { left: 100%; } }
+
+/* Mobile support */
+@media (max-width: 600px) {
+  .glyph-ring {
+    width: 220px;
+    height: 220px;
+    top: calc(50% - 110px);
+    left: calc(50% - 110px);
+  }
+  .glyph-ring span {
+    font-size: 12px;
+    transform: rotate(var(--angle)) translate(90px) rotate(calc(var(--angle) * -1));
+  }
+  .copy {
+    bottom: 8vh;
+    padding: 0 12px;
+    font-size: 0.95rem;
+  }
+  .title {
+    font-size: 1rem;
+  }
+  .subtitle {
+    font-size: 0.8rem;
+  }
+  .bar {
+    width: 140px;
+    height: 3px;
+  }
+}

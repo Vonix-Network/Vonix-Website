@@ -1,0 +1,19 @@
+<svg width="320" height="80" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="80" rx="16" fill="#0a0f16" stroke="#d7b66c" stroke-width="4"/>
+  <!-- Interconnected nodes forming a V -->
+  <circle cx="60" cy="20" r="6" fill="#d7b66c" />
+  <circle cx="40" cy="60" r="6" fill="#d7b66c" />
+  <circle cx="80" cy="60" r="6" fill="#d7b66c" />
+  <line x1="60" y1="20" x2="40" y2="60" stroke="#d7b66c" stroke-width="4" />
+  <line x1="60" y1="20" x2="80" y2="60" stroke="#d7b66c" stroke-width="4" />
+  <!-- Interconnected nodes forming an N -->
+  <circle cx="120" cy="60" r="6" fill="#d7b66c" />
+  <circle cx="120" cy="20" r="6" fill="#d7b66c" />
+  <circle cx="160" cy="60" r="6" fill="#d7b66c" />
+  <circle cx="160" cy="20" r="6" fill="#d7b66c" />
+  <line x1="120" y1="60" x2="120" y2="20" stroke="#d7b66c" stroke-width="4" />
+  <line x1="120" y1="20" x2="160" y2="60" stroke="#d7b66c" stroke-width="4" />
+  <line x1="160" y1="60" x2="160" y2="20" stroke="#d7b66c" stroke-width="4" />
+  <!-- Site name -->
+  <text x="240" y="50" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="bold" fill="#d7b66c">Vonix Network</text>
+</svg>

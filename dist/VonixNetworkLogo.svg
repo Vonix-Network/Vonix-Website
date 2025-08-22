@@ -1,0 +1,12 @@
+<svg width="1680" height="740" viewBox="0 0 1680 740" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect x="0" y="0" width="1680" height="740" fill="#0a0f16"/>
+  <!-- Outer border -->
+  <rect x="10" y="10" width="1660" height="720" fill="none" stroke="#d7b66c" stroke-width="8"/>
+  <!-- Center line -->
+  <rect x="10" y="370" width="1660" height="8" fill="#d7b66c" />
+  <!-- VONIX original logo text -->
+  <text x="50%" y="340" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="260" font-weight="bold" fill="#d7b66c" stroke="#d7b66c" stroke-width="8">VONIX</text>
+  <!-- NETWORK original logo text -->
+  <text x="50%" y="670" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="260" font-weight="bold" fill="#d7b66c" stroke="#d7b66c" stroke-width="8">NETWORK</text>
+</svg>

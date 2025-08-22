@@ -1,0 +1,77 @@
+/* Landing hero section describing Vonix.Network since 2023 */
+:root {
+  --gold: #d7b66c;
+  --ink: #f5f0e6;
+}
+
+.hero-intro {
+  margin: 22px auto 8px;
+}
+.hero-intro__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 8px;
+  border: 1px solid rgba(215,182,108,0.22);
+  border-radius: 14px;
+  background: radial-gradient(1200px 300px at 20% 0%, rgba(215,182,108,0.12), transparent 60%),
+              linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), inset 0 0 120px rgba(215,182,108,0.04);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-weight: 800;
+  color: rgba(215,182,108,0.9);
+  background: rgba(215,182,108,0.08);
+  border: 1px solid rgba(215,182,108,0.35);
+  padding: 6px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.hero-title {
+  margin: 12px 0 6px;
+  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-size: clamp(28px, 6vw, 44px);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.hero-blurb {
+  margin: 4px auto 14px;
+  color: rgba(245,240,230,0.9);
+  max-width: 72ch;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 2px 0 4px;
+  justify-content: center;
+}
+.pill {
+  display: flex;
+  flex-direction: column; /* stack: name on top, IP below */
+  align-items: center;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(215,182,108,0.25);
+  background: rgba(255,255,255,0.02);
+  min-width: 230px;
+  text-align: center;
+  line-height: 1.2; /* avoid text overlap on tight wraps */
+}
+.pill.link { text-decoration: none; color: var(--ink); transition: background 160ms ease, border-color 160ms ease, transform 140ms ease, box-shadow 140ms ease; cursor: pointer; border: 1px solid rgba(215,182,108,0.25); }
+.pill.link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(215,182,108,0.35); }
+.pill-hover:hover { background: rgba(215,182,108,0.10); border-color: rgba(215,182,108,0.5); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+.pill-hdr { display: block; width: 100%; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill-sub { display: block; width: 100%; color: rgba(245,240,230,0.8); font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hero-subnote { color: rgba(245,240,230,0.7); font-size: 0.95rem; margin-top: 6px; }

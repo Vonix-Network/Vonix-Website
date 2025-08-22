@@ -1,0 +1,256 @@
+/* Themed styles for Minecraft Server Status, aligned with Constellations & Hieroglyphs */
+:root {
+  --gold: #d7b66c;
+  --gold-soft: rgba(215, 182, 108, 0.6);
+  --bg-deep: #070a0f;
+  --ink: #f5f0e6;
+}
+
+.mcstatus {
+  margin: 48px auto;
+  max-width: 840px;
+  padding: 0 16px;
+  color: var(--ink);
+}
+
+.mcstatus.full {
+  margin: 40px auto 60px;
+  max-width: 1000px;
+}
+
+/* Hero section */
+.mc-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; margin-bottom: 14px; }
+.hero-left { display: flex; gap: 14px; align-items: center; }
+.mc-hero-icon { width: 56px; height: 56px; border-radius: 10px; box-shadow: 0 0 12px rgba(215,182,108,0.25); }
+.mc-hero-icon.placeholder { background: linear-gradient(135deg, rgba(215,182,108,0.25), rgba(215,182,108,0.05)); }
+.mc-hero-title { margin: 0; font-size: 1.6rem; }
+.mc-hero-host { margin-top: 2px; color: rgba(245,240,230,0.85); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.mc-badge { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+.mc-badge.online { color: #16391f; background: rgba(119,187,108,0.8); box-shadow: 0 0 20px rgba(119,187,108,0.08); }
+.mc-badge.offline { color: #3a1414; background: rgba(187,108,108,0.8); box-shadow: 0 0 20px rgba(187,108,108,0.08); }
+.hero-actions { display: grid; gap: 10px; }
+.mc-cta { background: linear-gradient(180deg, var(--gold), #b89a58); color: #1a1205; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(215,182,108,0.6); font-weight: 700; cursor: pointer; }
+.mc-cta.secondary { background: rgba(215,182,108,0.08); color: var(--ink); }
+.mc-cta.secondary:hover { background: rgba(215,182,108,0.16); }
+.mc-cta.curseforge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #000;
+  color: #ff6f3d;
+  border-color: rgba(255, 111, 61, 0.75);
+}
+.mc-cta.curseforge:hover { background: #0d0d0d; color: #ffa480; }
+.mc-cta.curseforge .cf-icon { width: 16px; height: 16px; border-radius: 3px; }
+
+/* Mini copy button next to host */
+.mc-mini-btn { background: rgba(215,182,108,0.08); color: var(--ink); border: 1px solid rgba(215,182,108,0.35); border-radius: 8px; padding: 6px 8px; font-weight: 700; cursor: pointer; }
+.mc-mini-btn:hover { background: rgba(215,182,108,0.16); }
+
+/* Card footer: Discord left, CurseForge right */
+.mc-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-top: 1px solid rgba(215,182,108,0.18); }
+.mc-card-footer .left-actions, .mc-card-footer .right-actions { display: flex; gap: 10px; }
+.port-chip { align-self: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(215,182,108,0.25); color: var(--ink); padding: 6px 10px; border-radius: 999px; font-weight: 700; cursor: pointer; user-select: none; }
+.port-chip:hover, .port-chip:focus { background: rgba(215,182,108,0.08); border-color: rgba(215,182,108,0.35); outline: none; }
+.port-chip .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; }
+
+.mc-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hdr-left { display: flex; align-items: center; gap: 12px; }
+.mc-icon { width: 48px; height: 48px; border-radius: 8px; box-shadow: 0 0 12px rgba(215,182,108,0.25); }
+.mc-icon.placeholder { background: linear-gradient(135deg, rgba(215,182,108,0.25), rgba(215,182,108,0.05)); }
+
+.mc-title { margin: 0; font-size: 1.25rem; }
+.mc-sub { margin: 2px 0 0; color: rgba(245,240,230,0.75); font-size: 0.9rem; }
+
+.mc-form { display: flex; gap: 8px; }
+.mc-input-wrap { position: relative; display: inline-flex; align-items: stretch; }
+.mc-preset-btn { margin-left: 6px; background: rgba(215,182,108,0.08); color: var(--ink); border: 1px solid rgba(215,182,108,0.35); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.mc-preset-btn:hover { background: rgba(215,182,108,0.16); }
+.mc-suggest-list { position: absolute; top: calc(100% + 8px); left: 0; min-width: 320px; background: rgba(10,12,14,0.96); border: 1px solid rgba(215,182,108,0.35); border-radius: 10px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); z-index: 20; }
+.mc-suggest-item { display: grid; gap: 2px; padding: 8px; border-radius: 8px; cursor: pointer; }
+.mc-suggest-item:hover, .mc-suggest-item:focus { background: rgba(215,182,108,0.12); outline: none; }
+.mc-suggest-item .ttl { font-weight: 700; color: var(--ink); }
+.mc-suggest-item .val { font-family: ui-monospace, Menlo, Consolas, monospace; color: rgba(245,240,230,0.8); font-size: 0.85rem; }
+.mcstatus.full .mc-form { flex: 1; justify-content: flex-end; }
+.mcstatus.full .mc-input { min-width: 380px; }
+.mc-input {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(215, 182, 108, 0.25);
+  color: var(--ink);
+  padding: 8px 10px;
+  border-radius: 8px;
+  outline: none;
+}
+.mc-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(215,182,108,0.15); }
+.mc-btn {
+  background: linear-gradient(180deg, var(--gold), #b89a58);
+  color: #1a1205;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.mc-btn[disabled] { opacity: 0.6; cursor: default; }
+
+.mc-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(215, 182, 108, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 0 80px rgba(215,182,108,0.05);
+  overflow: hidden;
+}
+
+.mcstatus.full .mc-card { margin-top: 10px; }
+
+.mc-card.online { outline: 1px solid rgba(119, 187, 108, 0.35); box-shadow: 0 0 20px rgba(119,187,108,0.12) inset; }
+.mc-card.offline { outline: 1px solid rgba(187, 108, 108, 0.35); box-shadow: 0 0 20px rgba(187,108,108,0.12) inset; }
+
+.mc-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(215,182,108,0.18); }
+.hdr-left-mini { display: flex; align-items: center; gap: 8px; }
+.host-chip { font-family: ui-monospace, Menlo, Consolas, monospace; background: rgba(215,182,108,0.08); border: 1px solid rgba(215,182,108,0.25); color: var(--ink); padding: 6px 10px; border-radius: 999px; }
+.mc-badge.small { padding: 3px 8px; font-size: 0.75rem; }
+.hdr-right-mini .players-pill { background: rgba(255,255,255,0.02); border: 1px solid rgba(215,182,108,0.25); padding: 6px 10px; border-radius: 999px; font-weight: 700; }
+
+.mc-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 12px; }
+.mc-stat { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(215,182,108,0.18); border-radius: 10px; padding: 10px; }
+.mc-stat .ico { width: 28px; height: 28px; color: var(--gold); opacity: 0.9; }
+.mc-stat .ico svg { width: 100%; height: 100%; }
+.mc-stat .txt .lbl { color: rgba(245,240,230,0.78); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.mc-stat .txt .val { color: var(--ink); font-weight: 700; }
+.mc-stat .txt .val.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.mc-motd { border-top: 1px solid rgba(215,182,108,0.18); padding: 12px 14px; }
+.mc-motd .lbl { color: rgba(245,240,230,0.78); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.mc-motd .motd-text { white-space: pre-wrap; opacity: 0.92; font-weight: 500; }
+
+.mc-error { padding: 12px 16px; color: #fbc; background: rgba(187,108,108,0.12); border-top: 1px solid rgba(187,108,108,0.3); }
+
+.mc-note { margin-top: 6px; color: rgba(245,240,230,0.6); font-size: 0.85rem; }
+
+/* Players (inside card) */
+.mc-players { border-top: 1px solid rgba(215,182,108,0.18); padding: 12px 14px 8px; margin-top: 0; }
+.players-title { color: rgba(245,240,230,0.78); margin: 0 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.player-chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(215,182,108,0.25); background: rgba(255,255,255,0.02); padding: 6px 8px; border-radius: 8px; transition: background .15s ease, border-color .15s ease; }
+.player-chip:hover { background: rgba(215,182,108,0.08); border-color: rgba(215,182,108,0.35); }
+.player-chip img { width: 24px; height: 24px; border-radius: 4px; image-rendering: pixelated; }
+.player-chip .nm { color: var(--ink); font-weight: 600; }
+
+/* Responsive: keep hero and form from overflowing on mobile */
+@media (max-width: 640px) {
+  .mcstatus { margin: 24px auto; padding: 0 12px; }
+  .mcstatus.full { margin: 20px auto 40px; max-width: 100%; }
+
+  /* Stack hero columns */
+  .mc-hero { grid-template-columns: 1fr; gap: 12px; align-items: start; }
+  .hero-left { align-items: flex-start; }
+  .mc-hero-icon { width: 44px; height: 44px; }
+  .mc-hero-title { font-size: 1.25rem; }
+  .mc-hero-host { font-size: 0.9rem; word-break: break-word; }
+
+  /* Make form fluid and wrap to next line */
+  .mcstatus .mc-form { flex-wrap: wrap; width: 100%; gap: 8px; }
+  .mcstatus .mc-input-wrap { flex: 1 1 100%; width: 100%; }
+  .mcstatus .mc-input { width: 100%; min-width: 0; }
+  .mcstatus.full .mc-input { min-width: 0; }
+  .mcstatus .mc-btn { width: 100%; }
+
+  /* Keep preset dropdown within viewport */
+  .mc-suggest-list { left: 0; right: 0; min-width: 0; width: 100%; box-sizing: border-box; }
+
+  /* Header compaction */
+  .mc-card-header { flex-wrap: wrap; }
+  .hdr-right-mini { width: 100%; display: flex; justify-content: flex-end; }
+
+  /* Prevent long host values from causing overflow */
+  .host-chip { max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Players grid compaction on small screens */
+  .players-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+}
+
+/* Full mobile rework */
+@media (max-width: 600px) {
+  .mcstatus {
+    margin: 8px auto;
+    padding: 0 2vw;
+    font-size: 1rem;
+  }
+  .mcstatus.full {
+    margin: 8px auto 16px;
+    border-radius: 8px;
+  }
+  .mc-hero {
+    gap: 6px;
+  }
+  .mc-hero-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+  }
+  .mc-hero-title {
+    font-size: 1.05rem;
+  }
+  .mc-hero-host {
+    font-size: 0.9rem;
+  }
+  .mc-badge {
+    font-size: 0.95rem;
+    padding: 4px 8px;
+  }
+  .mc-cta {
+    font-size: 1rem;
+    padding: 8px 6px;
+    border-radius: 8px;
+  }
+  .mc-card {
+    border-radius: 8px;
+  }
+  .mc-card-header, .mc-card-footer {
+    gap: 6px;
+    padding: 8px 6px;
+  }
+  .port-chip {
+    font-size: 0.95rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .mc-stats-grid {
+    gap: 6px;
+    padding: 8px;
+  }
+  .mc-stat {
+    gap: 6px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .mc-motd {
+    padding: 8px 6px;
+  }
+  .mc-error {
+    padding: 8px 6px;
+    font-size: 0.95rem;
+  }
+  .mc-note {
+    font-size: 0.9rem;
+  }
+  .players-title {
+    font-size: 0.95rem;
+  }
+  .players-grid {
+    gap: 6px;
+  }
+  .player-chip {
+    gap: 6px;
+    padding: 6px 6px;
+    border-radius: 6px;
+  }
+}

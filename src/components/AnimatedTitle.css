@@ -1,0 +1,81 @@
+/* Vonix.Network refined wordmark with gold monogram */
+:root {
+  --gold-1: #d7b66c;
+  --gold-2: #b79658;
+  --gold-3: #8f7240;
+  --paper: #f5f0e6;
+}
+
+.vnx-title {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  overflow: visible;
+}
+
+.vnx-title.hero { transform: translateY(0); }
+.vnx-title.nav { transform: none; }
+
+.vnx-logo { width: min(92vw, 720px); height: auto; overflow: visible; }
+.vnx-title.nav .vnx-logo {
+  height: 40px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+
+/* Monogram mark */
+.mark .ring {
+  fill: none;
+  stroke: rgba(215, 182, 108, 0.55);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 10px rgba(215,182,108,0.15));
+}
+.mark .ring.inner { opacity: 0.5; stroke-width: 1.5; }
+.monogram .v, .monogram .n { fill: none; stroke: url(#dummy); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.monogram .v { stroke: var(--gold-1); filter: drop-shadow(0 0 6px rgba(215,182,108,0.25)); }
+.monogram .n { stroke: var(--gold-2); opacity: 0.7; }
+
+/* In the nav, make N lighter/dashed to emphasize the V silhouette */
+.vnx-title.nav .monogram .n { stroke-dasharray: 8 6; opacity: 0.45; }
+
+/* Constellation stars at V nodes */
+.monogram .stars .star { fill: var(--gold-1); filter: drop-shadow(0 0 6px rgba(215,182,108,0.35)); }
+.vnx-title.nav .monogram .stars .star { r: 2.6; opacity: 0.9; }
+
+/* Wordmark */
+.word { text-anchor: middle; dominant-baseline: middle; }
+.word .big {
+  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-size: 69px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  fill: url(#dummy);
+  fill: var(--paper);
+  stroke: rgba(215,182,108,0.35);
+  stroke-width: 1;
+  paint-order: stroke;
+}
+.word .sub {
+  font-family: 'Inter', system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  fill: rgba(215,182,108,0.8);
+}
+.word .sep {
+  stroke: rgba(215,182,108,0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Subtle polish */
+.word { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35)); }
+.mark { animation: mark-float 6s ease-in-out infinite; transform-origin: -480px center; }
+@keyframes mark-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-2px) } }
+
+/* Responsive scale */
+@media (max-width: 640px) {
+  .word .big { font-size: 48px; }
+  .word .sub { font-size: 18px; letter-spacing: 0.24em; }
+}
